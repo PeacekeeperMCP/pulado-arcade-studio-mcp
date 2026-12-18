@@ -8,16 +8,61 @@
 
 Official remote MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games through 35 MCP tools. Browse games, apply templates, edit player/enemy/level/power-up specs and mods, wire sprites and music, play-test drafts, and publish live pulado.app links.
 
-> **Declarative Wrapper Repository:** This public repository contains the official client manifests, plugin definitions, skills, icon assets, and documentation for the hosted **Pulado Arcade Studio** remote MCP service (`io.github.PeacekeeperMCP/pulado-arcade-studio`) operated by **Peacekeeper Enterprises, LLC** ([peacekeeper.com](https://www.peacekeeper.com/) / GitHub org [`fmxexpress`](https://github.com/fmxexpress)). No API keys, OAuth secrets, or credentials are stored in this repository.
+> **Declarative Wrapper Repository:** This public repository contains the official client manifests, plugin definitions, skills, icon assets, and documentation for the hosted **Pulado Arcade Studio** remote MCP service (`io.github.PeacekeeperMCP/pulado-arcade-studio`) operated by **Peacekeeper Enterprises, LLC** ([peacekeeper.com](https://www.peacekeeper.com/) / GitHub [`fmxexpress`](https://github.com/fmxexpress)). No API keys, OAuth secrets, or credentials are stored in this repository.
 
 - **Remote MCP Endpoint:** `https://www.pulado.com/mcp` (Streamable HTTP + OAuth 2.1)
 - **Website:** https://www.pulado.com
 - **Connection & Setup Docs:** https://www.pulado.com/connect
 - **Official MCP Registry ID:** `io.github.PeacekeeperMCP/pulado-arcade-studio`
+- **Account & Pricing:** Free to start (includes starter credits, 3 free art generations, and up to 3 free games; paid plans from $10/mo founding price).
 
 ---
 
 ## Installation
+
+### VS Code (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "pulado-arcade-studio": {
+      "type": "http",
+      "url": "https://www.pulado.com/mcp"
+    }
+  }
+}
+```
+
+### Cursor / GitHub Copilot CLI / Generic MCP Client (`.mcp.json` / `~/.copilot/mcp-config.json`)
+```json
+{
+  "mcpServers": {
+    "pulado-arcade-studio": {
+      "type": "http",
+      "url": "https://www.pulado.com/mcp"
+    }
+  }
+}
+```
+
+### Google Antigravity (`agy` CLI / IDE)
+Add as a remote Streamable HTTP MCP server:
+```bash
+agy mcp add --type http pulado-arcade-studio https://www.pulado.com/mcp
+```
+Then run `/mcp` inside `agy` and select **Authenticate** to complete OAuth 2.1, or install this repository directly as a plugin:
+```bash
+agy plugin install https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp
+```
+Global/workspace config (`~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`, also shipped in [`mcp_config.json`](./mcp_config.json)):
+```json
+{
+  "mcpServers": {
+    "pulado-arcade-studio": {
+      "serverUrl": "https://www.pulado.com/mcp"
+    }
+  }
+}
+```
 
 ### Claude Code
 ```bash
@@ -40,20 +85,31 @@ Or install the plugin directly from [`awesome-codex-plugins`](https://github.com
 gemini extensions install https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp
 ```
 
+### Kimi Code CLI (`kimi`)
+```bash
+kimi mcp add --transport http --auth oauth pulado-arcade-studio https://www.pulado.com/mcp
+kimi mcp auth pulado-arcade-studio
+```
+Or install directly as a Kimi plugin inside the TUI (configured via [`.kimi-plugin/plugin.json`](./.kimi-plugin/plugin.json)):
+```text
+/plugins install https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp
+/reload
+```
+
+### DeepSeek Harness (`dsh`)
+This repository includes [`.dsh/mcp.json`](./.dsh/mcp.json) in workspace MCP format, or you can configure the remote Streamable HTTP endpoint in **Settings -> MCP** (`Authenticate` for OAuth 2.1 DCR + PKCE) or in `cordis.patch.yml`:
+```yaml
+- insert:
+    - id: mcp-pulado-arcade-studio
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: pulado-arcade-studio
+        transport: streamable-http
+        url: https://www.pulado.com/mcp
+```
+
 ### Kiro IDE / CLI
 Import this repository URL directly in Kiro (**Powers -> Add Custom Power -> Import from GitHub**) or install via the Kiro Powers Registry once listed.
-
-### Cursor / VS Code / Generic MCP Client (`mcp.json` / `.mcp.json`)
-```json
-{
-  "mcpServers": {
-    "pulado-arcade-studio": {
-      "type": "http",
-      "url": "https://www.pulado.com/mcp"
-    }
-  }
-}
-```
 
 ### Windsurf / Devin Desktop (`mcp_config.json`)
 ```json
