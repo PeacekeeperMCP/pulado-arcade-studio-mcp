@@ -3,7 +3,7 @@
   "name": "io.github.PeacekeeperMCP/pulado-arcade-studio",
   "title": "Pulado Arcade Studio",
   "description": "Build, customize, play-test, and publish HTML5 arcade games with AI assistants.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.pulado.com/connect",
   "repository": {
     "url": "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp",

@@ -1,6 +1,6 @@
 {
   "name": "pulado-arcade-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build, customize, play-test, and publish HTML5 arcade games with AI assistants.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
