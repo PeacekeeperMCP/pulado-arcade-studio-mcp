@@ -1,0 +1,84 @@
+{
+  "identifier": "pulado-arcade-studio",
+  "name": "Pulado Arcade Studio",
+  "version": "1.0.0",
+  "description": "Official remote MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games through 35 MCP tools. Browse games, apply templates, edit player/enemy/level/power-up specs and mods, wire sprites and music, play-test drafts, and publish live pulado.app links.",
+  "author": "PeacekeeperMCP",
+  "authorUrl": "https://github.com/PeacekeeperMCP",
+  "homepage": "https://www.pulado.com",
+  "icon": "https://raw.githubusercontent.com/PeacekeeperMCP/pulado-arcade-studio-mcp/main/assets/icon.png",
+  "category": "gaming-entertainment",
+  "tags": [
+    "pulado",
+    "arcade-games",
+    "html5",
+    "remote-mcp"
+  ],
+  "cloudEndpoint": "https://www.pulado.com/mcp",
+  "tools": [
+    {
+      "name": "list_games",
+      "description": "Browse games in your authenticated Pulado Arcade Studio workspace.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_game",
+      "description": "Retrieve full metadata and specification summary for a game ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "describe_game",
+      "description": "Read the high-level design and configuration description of a game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "describe_mods",
+      "description": "Inspect gameplay mods attached to a game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "describe_scene",
+      "description": "Inspect level and scene composition details for a game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "describe_mechanics",
+      "description": "Inspect player, enemy, and power-up mechanics for a game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_chat",
+      "description": "Read studio design chat history for a game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_game",
+      "description": "Create a new HTML5 browser arcade game draft from a template or specification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

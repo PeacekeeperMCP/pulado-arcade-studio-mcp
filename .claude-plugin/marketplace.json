@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pulado-arcade-studio-marketplace",
+  "description": "Official Pulado Arcade Studio Claude Code plugin.",
+  "owner": {
+    "name": "Peacekeeper Enterprises, LLC",
+    "email": "mcp@peacekeeper.com",
+    "url": "https://www.peacekeeper.com/"
+  },
+  "plugins": [
+    {
+      "name": "pulado-arcade-studio",
+      "source": "./",
+      "description": "Build, customize, play-test, and publish HTML5 arcade games with AI assistants.",
+      "category": "productivity",
+      "tags": [
+        "pulado",
+        "game-dev",
+        "html5",
+        "remote-mcp"
+      ]
+    }
+  ]
+}
