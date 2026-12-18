@@ -4,7 +4,7 @@
 
 [![HOL Guard Scanner](https://img.shields.io/badge/HOL%20Guard-configured-00a67e)](https://github.com/hashgraph-online/hol-guard)
 [![MCP Transport](https://img.shields.io/badge/MCP-Streamable%20HTTP-blue)](https://www.pulado.com/mcp)
-[![Official MCP Registry](https://img.shields.io/badge/Official%20Registry-io.github.PeacekeeperMCP%2Fpulado-arcade-studio-informational)](https://registry.modelcontextprotocol.io/v0.1/servers?search=PeacekeeperMCP)
+[![Official MCP Registry](https://img.shields.io/badge/Official%20Registry-io.github.PeacekeeperMCP%2Fpulado--arcade--studio-informational)](https://registry.modelcontextprotocol.io/v0.1/servers?search=PeacekeeperMCP)
 
 Official remote MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games through 35 MCP tools. Browse games, apply templates, edit player/enemy/level/power-up specs and mods, wire sprites and music, play-test drafts, and publish live pulado.app links.
 
