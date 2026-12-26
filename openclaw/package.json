@@ -1,0 +1,55 @@
+{
+  "name": "@peacekeepermcp/pulado-arcade-studio",
+  "version": "1.0.1",
+  "description": "Official remote MCP server plugin for Pulado Arcade Studio. Browse games and templates, edit specs/mods/assets, run browser checks, and publish HTML5 arcade games.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Peacekeeper Enterprises, LLC",
+    "email": "mcp@peacekeeper.com",
+    "url": "https://www.peacekeeper.com/"
+  },
+  "homepage": "https://www.pulado.com/connect",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp.git",
+    "directory": "openclaw"
+  },
+  "bugs": {
+    "url": "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp/issues"
+  },
+  "keywords": [
+    "pulado-arcade-studio",
+    "mcp",
+    "oauth",
+    "html5-games",
+    "arcade-studio",
+    "game-dev"
+  ],
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "hostTargets": [
+      "openclaw"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.1",
+      "minGatewayVersion": "2026.12.1"
+    },
+    "build": {
+      "openclawVersion": "2026.12.1"
+    },
+    "install": {
+      "clawhubSpec": "@peacekeepermcp/pulado-arcade-studio",
+      "minHostVersion": ">=2026.12.1"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "pulado-arcade-studio",
+  "name": "Pulado Arcade Studio",
+  "description": "Design, customize, play-test, and publish HTML5 browser arcade games across 35 MCP tools via Pulado Arcade Studio's hosted OAuth MCP server.",
+  "version": "1.0.1",
+  "categories": [
+    "developer-tools"
+  ],
+  "homepage": "https://www.pulado.com",
+  "privacyPolicyUrl": "https://www.pulado.com/privacy",
+  "termsOfServiceUrl": "https://www.pulado.com/terms",
+  "recommendedPrompts": [
+    "List my Pulado Arcade Studio games and check my credit balance.",
+    "Search available HTML5 arcade game templates in Pulado."
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "mcpServers": {
+    "pulado-arcade-studio": {
+      "transport": "streamable-http",
+      "url": "https://www.pulado.com/mcp",
+      "auth": "oauth",
+      "description": "Connect your Pulado Arcade Studio account via OAuth 2.1."
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
