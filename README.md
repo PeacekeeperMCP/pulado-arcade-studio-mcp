@@ -1,5 +1,7 @@
 # Pulado Arcade Studio MCP
 
+<meta name="mcpmails-verify" content="pulado-arcade-studio">
+
 <div align="center">
 <img src="./assets/icon.svg"> 
 </div>
