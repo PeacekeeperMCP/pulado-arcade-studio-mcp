@@ -1,0 +1,9 @@
+- insert:
+    - id: mcp-server-pulado-arcade-studio
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: pulado-arcade-studio
+        transport: streamable-http
+        url: https://www.pulado.com/mcp
+        oauth:
+          credentialKey: mcp-client/pulado-arcade-studio
