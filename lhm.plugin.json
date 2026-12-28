@@ -1,11 +1,11 @@
 {
   "identifier": "pulado-arcade-studio",
   "name": "Pulado Arcade Studio",
-  "version": "1.0.1",
-  "description": "Official remote MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games through 35 MCP tools. Browse games, apply templates, edit player/enemy/level/power-up specs and mods, wire sprites and music, play-test drafts, and publish live pulado.app links.",
-  "author": "PeacekeeperMCP",
-  "authorUrl": "https://github.com/PeacekeeperMCP",
-  "homepage": "https://www.pulado.com",
+  "version": "1.0.2",
+  "description": "Official remote MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games through 38 MCP tools. Browse games, apply templates, edit player/enemy/level/power-up specs and mods, wire sprites and music, play-test drafts, and publish live pulado.app links.",
+  "author": "Peacekeeper Enterprises, LLC",
+  "authorUrl": "https://www.peacekeeper.com/",
+  "homepage": "https://www.pulado.com/connect",
   "icon": "https://raw.githubusercontent.com/PeacekeeperMCP/pulado-arcade-studio-mcp/main/assets/icon.png",
   "category": "gaming-entertainment",
   "tags": [
@@ -18,66 +18,1513 @@
   "tools": [
     {
       "name": "list_games",
-      "description": "Browse games in your authenticated Pulado Arcade Studio workspace.",
+      "description": "List the arcade games owned by the signed-in Pulado user, newest first.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "limit": {
+            "description": "How many games to return (default 25).",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "published_only": {
+            "description": "Only return games that are published.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
       }
     },
     {
       "name": "get_game",
-      "description": "Retrieve full metadata and specification summary for a game ID.",
+      "description": "Read one of the signed-in user's games: title, publish state, links, and its current game spec (levels, player, enemies, art slots).",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, as returned by list_games."
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_credit_balance",
+      "description": "Return the signed-in user's remaining Pulado credits (spent on AI turns and asset generation).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
       }
     },
     {
       "name": "describe_game",
-      "description": "Read the high-level design and configuration description of a game.",
+      "description": "Summarize the game's current spec: settings, player, enemies, level, mods, power-ups, art, sound and cutscene slots. A game with several levels also gets levels, a line per level; pass level for that level in full (default 1). Call this before editing.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "level": {
+            "description": "Give this level in full; without it, Level 1 in full and every level in a line.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "describe_mods",
-      "description": "Inspect gameplay mods attached to a game.",
+      "description": "List the engine-verified gameplay mods (type codes, value ranges, partners) usable with set_mod.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "describe_scene",
-      "description": "Inspect level and scene composition details for a game.",
+      "description": "Describe the game's scene profile: art style, palette, mood and backgrounds.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "describe_mechanics",
-      "description": "Inspect player, enemy, and power-up mechanics for a game.",
+      "description": "Describe camera, scrolling, movement and gravity mechanics that art must be designed for.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_templates",
+      "description": "Find starting templates that fit an idea; returns template ids for apply_template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pick_asset",
+      "description": "Search the built-in asset library (pfx, wfx, sfx, mfx, lfx, efx, pufx, gfx) for asset ids.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "library": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "library"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "get_chat",
-      "description": "Read studio design chat history for a game.",
+      "description": "Read the game's builder chat and status of any ask_agent turn.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id."
+          },
+          "limit": {
+            "default": 4,
+            "description": "How many of the newest messages to show.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
       }
     },
     {
       "name": "create_game",
-      "description": "Create a new HTML5 browser arcade game draft from a template or specification.",
+      "description": "Create a new Pulado arcade game from a one-line idea. The idea is queued as the first build prompt for the in-app AI builder.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "idea": {
+            "type": "string",
+            "description": "What the game should be, e.g. 'a top-down game where a raccoon dodges traffic'."
+          },
+          "title": {
+            "description": "Optional title; derived from the idea when omitted.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idea"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "publish_game",
+      "description": "Publish one of the signed-in user's games to its own pulado.app address, optionally recording changelog notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, as returned by list_games."
+          },
+          "notes": {
+            "description": "What changed in this release (added to the game's changelog).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "apply_template",
+      "description": "Replace the game's spec with a template's (from search_templates). keepTitle keeps the current name; mechanicsOnly takes only mechanics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "templateId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "keepTitle": {
+            "type": "boolean"
+          },
+          "mechanicsOnly": {
+            "description": "Take only the template's gameplay (controls, movement, weapon behaviour, enemy patterns, mods, power-ups, level settings) and keep this game's own text, tags, logo and art. Use it when the game already has its theme.",
+            "type": "boolean"
+          },
+          "keepLevels": {
+            "description": "A template with several levels: true takes all of them; left out, only its first level (most remixes re-theme one level, and every extra level keeps the template's own art). Not with mechanicsOnly.",
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "templateId",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reset_game",
+      "description": "Reset the game's spec to a basic preset: shooter, invaders, swarm or bullet_hell.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "shooter",
+              "invaders",
+              "swarm",
+              "bullet_hell"
+            ]
+          }
+        },
+        "required": [
+          "game_id",
+          "preset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_settings",
+      "description": "Merge a patch into game settings (title/name, description, tags, logo, title screen art, cutscene media, uicolor, etc.).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "patch": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "patch",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_player",
+      "description": "Merge a patch into the player spec (avatar, control, movespeed, scale, angle, bounds, lives, weapons).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "patch": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "patch",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_enemies",
+      "description": "Replace the enemy list; to change one existing enemy, use update_enemy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "enemies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "start": {
+            "description": "level.enemiesStart: rows for the grid patterns (control 3 / 4), else how many enemies are deployed at level start.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "enemies",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_enemy",
+      "description": "Edit one enemy by id, merging the patch into it (fields left out keep their values; arrays replace when given).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The enemy's id, as the game's enemy list shows it."
+          },
+          "patch": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Enemy fields to change, as in the enemy list; fields left out keep their values, and arrays (weapons, variants) replace."
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "id",
+          "patch",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_level",
+      "description": "Merge a patch into a level's own settings: name and desc (the banner at its start), difficulty, enemiesStart, mapgrid and its begin/end cutscene media. level picks which level in a game with several (default 1). Backgrounds are update_layer, the goal and rules are set_mod, enemies update_enemies / update_enemy, each with the same level argument.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "patch": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "patch",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_level",
+      "description": "Add a level to a game: a full copy of one of its levels (default the last), with its own name, placed after another (default at the end). Then change what should differ with the level tools' level argument. A game with several levels plays them in order, Level Complete between them, then You Won; mod 74 Never Ends keeps the last one repeating, harder each time. A one-level game instead replays its level up to 99 times, harder each time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "copyOf": {
+            "description": "The level the new one starts as a full copy of (default: the last).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "after": {
+            "description": "Put it after this level (0 = first; default: at the end).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "name": {
+            "description": "Its name, shown at its start (default \"Level N\").",
+            "type": "string",
+            "maxLength": 60
+          },
+          "desc": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_level",
+      "description": "Remove one level of a game with several; the levels after it move up. A game keeps at least one level.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "level",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "move_level",
+      "description": "Move a level to another place in the order (1-based). Default names (\"Level 3\") follow the new order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "from": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "from",
+          "to",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_layer",
+      "description": "Merge a patch into a background layer named by slot (background, overhead, surface, collision).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "slot": {
+            "description": "Which layer, by role: background (layer 3, the required opaque full scene), overhead (layer 1, sparse cover drawn above the actors), surface / middle (layer 2, sparse scenery behind them), collision / ground (layer 4, terrain). Prefer this to index.",
+            "type": "string",
+            "enum": [
+              "overhead",
+              "surface",
+              "middle",
+              "background",
+              "collision",
+              "ground"
+            ]
+          },
+          "index": {
+            "description": "Layer id 1-4; slot names the same layers.",
+            "type": "number"
+          },
+          "patch": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "patch",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_mod",
+      "description": "Add or change one gameplay mod by type code (see describe_mods) with value and optional other/url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "type": {
+            "type": "number"
+          },
+          "value": {
+            "type": "number"
+          },
+          "other": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string"
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "type",
+          "value",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_powerups",
+      "description": "Replace the power-up list (id, name, type, value).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "powerups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "powerups",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_sound",
+      "description": "Set a sound slot (e.g. music, shoot, explode) to an asset id or /media URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "slot": {
+            "type": "string"
+          },
+          "assetId": {
+            "type": "string"
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "slot",
+          "assetId",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_graphic",
+      "description": "Set a graphic slot (explosions, blocks, etc.) to an asset id or /media URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "slot": {
+            "type": "string"
+          },
+          "assetId": {
+            "type": "string"
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "slot",
+          "assetId",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_cutscene",
+      "description": "Set a cutscene's kind, text lines, colour and size for a begin/end cutscene slot. Story text only, not controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "settings.begincut",
+              "settings.endcut",
+              "settings.endlosscut",
+              "level.begincut",
+              "level.endcut"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "play",
+              "captions",
+              "cards",
+              "crawl"
+            ]
+          },
+          "lines": {
+            "description": "The lines, in order; replaces all of the slot's lines. Cutscene lines are story only: never controls or how to play (keys, clicking, tapping, \"Arrow Keys to move\"). The engine shows the controls itself at the start of play, worded for keyboard or touch, and a game portal skips the opening cutscene altogether.",
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "at": {
+                  "description": "ms from the start of the media when the line appears; omit to follow the line before",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "ms": {
+                  "description": "ms it stays; omit for reading time (600 + 70 per character, 2-12 s)",
+                  "type": "integer",
+                  "minimum": 500,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "color": {
+            "description": "Text colour #RRGGBB (default #FFFFFF).",
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "size": {
+            "description": "Text size in px (default: captions 22, cards 30, crawl 26).",
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 96
+          },
+          "speed": {
+            "description": "crawl only: scroll speed in px per second (default 40).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "hold": {
+            "description": "play with a still picture: ms it shows (default 3000); otherwise ms the last frame stays (default 0).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "skip": {
+            "description": "false makes a text cutscene unskippable (default: a click or key moves on).",
+            "type": "boolean"
+          },
+          "media": {
+            "type": "string"
+          },
+          "remove": {
+            "type": "boolean"
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "slot",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_wardrobe",
+      "description": "For dress-up games: set the doll picture and clothing pieces (or sheets of pieces) with slots.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "doll": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "items": {
+            "maxItems": 60,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "slot": {
+                  "type": "string",
+                  "enum": [
+                    "dress",
+                    "top",
+                    "bottom",
+                    "outer",
+                    "shoes",
+                    "head",
+                    "hair",
+                    "neck",
+                    "hand",
+                    "accessory"
+                  ]
+                },
+                "length": {
+                  "type": "string",
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "name",
+                "url",
+                "slot"
+              ]
+            }
+          },
+          "sheets": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "items": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "slot": {
+                        "type": "string",
+                        "enum": [
+                          "dress",
+                          "top",
+                          "bottom",
+                          "outer",
+                          "shoes",
+                          "head",
+                          "hair",
+                          "neck",
+                          "hand",
+                          "accessory"
+                        ]
+                      },
+                      "length": {
+                        "type": "string",
+                        "maxLength": 10
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "slot"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "url",
+                "items"
+              ]
+            }
+          },
+          "append": {
+            "type": "boolean"
+          },
+          "refit": {
+            "type": "boolean"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 600
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "done": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_scene_profile",
+      "description": "Switch the game's art scene profile by key (see describe_scene), or set which way the game is seen with view: side_view (side-scroller: characters in profile, sky and ground backdrops) or top_down. The view decides how later pictures are drawn (describe_mechanics reports it).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "side_view",
+              "top_down"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "clear_slot",
+      "description": "Clear an inherited art/sound/cutscene slot so it no longer shows template content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "slot": {
+            "type": "string"
+          },
+          "level": {
+            "description": "Which level to change in a game with several (1 = the first, the default); see addLevel.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "slot",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_art",
+      "description": "Queue a paid AI generation (credits are charged) for title art, sprites, backgrounds, sounds or animations. Returns a job id at once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "audio",
+              "music",
+              "video",
+              "animation"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 2000
+          },
+          "library": {
+            "type": "string",
+            "enum": [
+              "pfx",
+              "wfx",
+              "sfx",
+              "mfx",
+              "lfx",
+              "efx",
+              "pufx",
+              "gfx",
+              "dfx"
+            ]
+          },
+          "slot": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "default",
+              "simple",
+              "detailed",
+              "retro",
+              "game_asset",
+              "portrait",
+              "texture",
+              "ui",
+              "item_sheet",
+              "character_turnaround",
+              "1_bit",
+              "low_res",
+              "mc_item",
+              "mc_texture",
+              "no_style"
+            ]
+          },
+          "assetRole": {
+            "type": "string",
+            "enum": [
+              "TITLE_SCREEN",
+              "TOP_DOWN_FIXED",
+              "TOP_DOWN_ROTATABLE",
+              "SIDE_VIEW",
+              "FRONT_VIEW",
+              "FORMATION_ENEMY",
+              "LANDING_TERRAIN",
+              "PARALLAX_BACKGROUND",
+              "COLLISION_TERRAIN",
+              "PROJECTILE",
+              "ROTATIONAL_PROJECTILE",
+              "THRUSTER_EFFECT",
+              "EXPLOSION",
+              "HUD_ICON"
+            ]
+          },
+          "entityId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "target": {
+            "description": "Wire the finished asset into the game automatically. Where the finished asset goes: \"player\", \"player.weapon\", \"player.weapon2\", \"enemy:<id>\", \"enemy:<id>.weapon\", \"enemy:<id>.weapon2\", \"enemy:<id>.variant\", \"background\" (the full scene, layer 3), \"layer:overhead|surface|background|collision\", \"title\" (title screen), \"graphic:<slot>\" (e.g. graphic:powerups) or \"sound:<slot>\" (e.g. sound:game_music). In a game with several levels, add \"@<level>\" for a level after the first: \"enemy:2@3\", \"background@2\".",
+            "type": "string",
+            "maxLength": 40
+          },
+          "referenceImageUrl": {
+            "description": "When MODIFYING an existing asset, pass its current image URL so the model keeps its orientation and style (used by models that accept reference images, e.g. gpt-image-2.5-sunburst).",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "titleScreenTitle": {
+            "description": "Optional for TITLE_SCREEN; defaults to the saved game title. If given, it must exactly match it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "kind",
+          "prompt",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_music",
+      "description": "Queue a paid AI music track (credits are charged). Auto-wires as game music when finished unless applyToGameMusic is false. Returns a job id at once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "brief": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 1000
+          },
+          "instrumental": {
+            "type": "boolean"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 15,
+            "maximum": 90
+          },
+          "applyToGameMusic": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "brief",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_art_set",
+      "description": "Queue all the art (and optionally the music) a game needs in one call; credits are charged per asset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "items": {
+            "minItems": 1,
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "description": "Where the finished asset goes: \"player\", \"player.weapon\", \"player.weapon2\", \"enemy:<id>\", \"enemy:<id>.weapon\", \"enemy:<id>.weapon2\", \"enemy:<id>.variant\", \"background\" (the full scene, layer 3), \"layer:overhead|surface|background|collision\", \"title\" (title screen), \"graphic:<slot>\" (e.g. graphic:powerups) or \"sound:<slot>\" (e.g. sound:game_music). In a game with several levels, add \"@<level>\" for a level after the first: \"enemy:2@3\", \"background@2\"."
+                },
+                "prompt": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 2000
+                },
+                "assetRole": {
+                  "type": "string",
+                  "enum": [
+                    "TITLE_SCREEN",
+                    "TOP_DOWN_FIXED",
+                    "TOP_DOWN_ROTATABLE",
+                    "SIDE_VIEW",
+                    "FRONT_VIEW",
+                    "FORMATION_ENEMY",
+                    "LANDING_TERRAIN",
+                    "PARALLAX_BACKGROUND",
+                    "COLLISION_TERRAIN",
+                    "PROJECTILE",
+                    "ROTATIONAL_PROJECTILE",
+                    "THRUSTER_EFFECT",
+                    "EXPLOSION",
+                    "HUD_ICON"
+                  ]
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "default",
+                    "simple",
+                    "detailed",
+                    "retro",
+                    "game_asset",
+                    "portrait",
+                    "texture",
+                    "ui",
+                    "item_sheet",
+                    "character_turnaround",
+                    "1_bit",
+                    "low_res",
+                    "mc_item",
+                    "mc_texture",
+                    "no_style"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "image",
+                    "animation",
+                    "audio"
+                  ]
+                }
+              },
+              "required": [
+                "target",
+                "prompt"
+              ]
+            }
+          },
+          "music": {
+            "description": "A soundtrack, set as the game music when it finishes.",
+            "type": "object",
+            "properties": {
+              "brief": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 1000
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 15,
+                "maximum": 90
+              },
+              "instrumental": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "brief"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_media_jobs",
+      "description": "Check the status of art/music generations for a game (or specific job ids). Targeted jobs auto-wire into the game on success.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id."
+          },
+          "job_ids": {
+            "description": "Only these job ids; omit for the game's 20 newest jobs.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_game",
+      "description": "Load the current draft in a real browser, press keys and return screenshots and an actor sprite sheet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "steps": {
+            "description": "Keys to hold in order after starting. fire = primary weapon (Z), space = jump/switch turret. Defaults to move left/right/up while firing.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down",
+                    "fire",
+                    "space",
+                    "enter"
+                  ]
+                },
+                "holdMs": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 3000
+                }
+              },
+              "required": [
+                "key"
+              ]
+            }
+          },
+          "level": {
+            "description": "Start play on this level of a game with several (default 1).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_sprites",
+      "description": "Check that every sprite faces where it goes, the right way up, via vision and engine checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "fix": {
+            "description": "Also set the rotate/flip of every sprite found facing the wrong way or upside down (from which way its art is drawn and how its control moves it), then capture the sheet of the fixed game.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "game_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ask_agent",
+      "description": "Send a message to the game's in-app builder agent (free-tier rules and credit charges apply).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "The game's id, from list_games or create_game."
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "description": "What the user would type in the chat."
+          },
+          "mode": {
+            "default": "build",
+            "description": "build (the default) lets the agent change the game; plan only reads it and answers with a plan.",
+            "type": "string",
+            "enum": [
+              "plan",
+              "build"
+            ]
+          }
+        },
+        "required": [
+          "game_id",
+          "message"
+        ],
+        "additionalProperties": false
       }
     }
   ]

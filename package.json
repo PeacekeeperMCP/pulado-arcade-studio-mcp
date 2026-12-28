@@ -1,7 +1,7 @@
 {
   "name": "@peacekeepermcp/pulado-arcade-studio-mcp",
-  "version": "1.0.1",
-  "description": "Official remote MCP server for Pulado Arcade Studio (Streamable HTTP + OAuth 2.1). Design, customize, play-test, and publish HTML5 browser arcade games through 35 tools.",
+  "version": "1.0.2",
+  "description": "Official remote MCP server for Pulado Arcade Studio (Streamable HTTP + OAuth 2.1). Design, customize, play-test, and publish HTML5 browser arcade games through 38 tools.",
   "license": "MIT",
   "author": {
     "name": "Peacekeeper Enterprises, LLC",
@@ -35,7 +35,8 @@
     "skills",
     "assets",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "SECURITY.md"
   ],
   "dsh": {
     "bundle": {
