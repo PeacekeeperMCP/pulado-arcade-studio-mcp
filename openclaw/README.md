@@ -29,8 +29,8 @@ OpenClaw owns the OAuth 2.1 tokens locally. This plugin package contains no cred
 
 ## Available Tools (35)
 
-- **Read-only:** `list_games`, `get_game`, `get_credit_balance`, `describe_game`, `describe_mods`, `describe_scene`, `describe_mechanics`, `search_templates`, `get_media_jobs`, `check_game`, `check_sprites`, `get_chat`
-- **Mutating / confirmation required:** `create_game`, `pick_asset`, `apply_template`, `update_settings`, `update_player`, `update_enemies`, `update_enemy`, `update_level`, `update_layer`, `set_mod`, `update_powerups`, `set_sound`, `set_graphic`, `set_cutscene`, `set_wardrobe`, `set_scene_profile`, `reset_game`, `clear_slot`, `generate_art`, `generate_music`, `generate_art_set`, `ask_agent`, `publish_game`
+- **Read-only:** `list_games`, `get_game`, `get_credit_balance`, `describe_game`, `describe_mods`, `describe_scene`, `describe_mechanics`, `search_templates`, `pick_asset`, `get_chat`
+- **Mutating / side-effecting / confirmation required:** `create_game`, `apply_template`, `update_settings`, `update_player`, `update_enemies`, `update_enemy`, `update_level`, `update_layer`, `set_mod`, `update_powerups`, `set_sound`, `set_graphic`, `set_cutscene`, `set_wardrobe`, `set_scene_profile`, `reset_game`, `clear_slot`, `generate_art`, `generate_music`, `generate_art_set`, `get_media_jobs`, `check_game`, `check_sprites`, `ask_agent`, `publish_game` (`get_media_jobs` auto-wires completed targeted assets into the game; `check_game` and `check_sprites` run browser/vision checks; `apply_template` replaces the game's spec; all three polling/check tools set `readOnlyHint: false`)
 
 ## Safety & Pricing
 
