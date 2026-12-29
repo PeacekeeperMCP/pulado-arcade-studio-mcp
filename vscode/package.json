@@ -1,7 +1,7 @@
 {
   "name": "pulado-arcade-studio-mcp",
   "displayName": "Pulado Arcade Studio MCP",
-  "description": "Connects VS Code to Pulado Arcade Studio (38 HTML5 game tools) via MCP (Streamable HTTP + OAuth 2.1). Requires Copilot Chat or compatible chat agent. Free to start; paid plans and credits apply.",
+  "description": "Remote MCP server extension for VS Code.",
   "version": "1.0.2",
   "publisher": "peacekeeper",
   "pricing": "Free",
@@ -26,12 +26,7 @@
     "copilot",
     "chat",
     "agent",
-    "language-model-tools",
-    "pulado",
-    "html5-games",
-    "arcade-studio",
-    "game-dev",
-    "sprites"
+    "language-model-tools"
   ],
   "main": "./extension.js",
   "browser": "./extension.js",
