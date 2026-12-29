@@ -1,0 +1,60 @@
+{
+  "name": "pulado-arcade-studio-mcp",
+  "displayName": "Pulado Arcade Studio MCP",
+  "description": "Connects VS Code to Pulado Arcade Studio (38 HTML5 game tools) via MCP (Streamable HTTP + OAuth 2.1). Requires Copilot Chat or compatible chat agent. Free to start; paid plans & credits apply.",
+  "version": "1.0.2",
+  "publisher": "peacekeeper",
+  "pricing": "Free",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#090d24",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "remote-mcp",
+    "oauth",
+    "copilot",
+    "chat",
+    "agent",
+    "language-model-tools",
+    "pulado",
+    "html5-games",
+    "arcade-studio",
+    "game-dev",
+    "sprites"
+  ],
+  "main": "./extension.js",
+  "browser": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "pulado-arcade-studio",
+        "label": "Pulado Arcade Studio"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp.git"
+  },
+  "homepage": "https://www.pulado.com/connect",
+  "bugs": {
+    "url": "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp/issues",
+    "email": "mcp@peacekeeper.com"
+  },
+  "qna": "marketplace",
+  "scripts": {
+    "check": "node --check extension.js"
+  }
+}
