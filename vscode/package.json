@@ -2,7 +2,7 @@
   "name": "pulado-arcade-studio-mcp",
   "displayName": "Pulado Arcade Studio MCP",
   "description": "Remote MCP server extension for VS Code.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "peacekeeper",
   "pricing": "Free",
   "license": "MIT",
