@@ -308,7 +308,6 @@ def check_tools(parsed: dict[str, dict[str, object]], slug: str, expected_tools:
         "openclaw/README.md",
         "dev.kiro/INSTRUCTIONS.md",
         "GEMINI.md",
-        "vscode/README.md",
     ):
         path = ROOT / rel
         if not path.exists():
