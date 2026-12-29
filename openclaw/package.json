@@ -1,6 +1,6 @@
 {
   "name": "@peacekeepermcp/pulado-arcade-studio",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Official remote MCP server plugin for Pulado Arcade Studio. Browse games and templates, edit specs/mods/assets, run browser checks, and publish HTML5 arcade games.",
   "type": "module",
   "main": "./index.js",

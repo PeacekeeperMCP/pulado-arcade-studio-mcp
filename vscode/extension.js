@@ -5,7 +5,7 @@ const vscode = require('vscode');
 const PROVIDER_ID = "pulado-arcade-studio";
 const SERVER_LABEL = "Pulado Arcade Studio";
 const SERVER_URL = "https://www.pulado.com/mcp";
-const SERVER_VERSION = "1.0.3";
+const SERVER_VERSION = "1.0.4";
 
 /**
  * Registers the remote Pulado Arcade Studio MCP server over Streamable HTTP so compatible

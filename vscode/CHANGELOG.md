@@ -4,6 +4,11 @@ All notable changes to the **Pulado Arcade Studio MCP** Visual Studio Code exten
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-29
+
+### Changed
+- Restored original Marketplace package `description` while keeping the 9 shared `keywords` to isolate the remaining filter trigger.
+
 ## [1.0.3] - 2026-12-29
 
 ### Changed

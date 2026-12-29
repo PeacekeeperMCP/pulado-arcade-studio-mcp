@@ -5,7 +5,7 @@
 # Pulado Arcade Studio MCP
 
 [![MCP Transport](https://img.shields.io/badge/MCP-Streamable%20HTTP-blue)](https://www.pulado.com/connect)
-[![Extension Version](https://img.shields.io/badge/version-1.0.3-brightgreen)](https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp)
+[![Extension Version](https://img.shields.io/badge/version-1.0.4-brightgreen)](https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp)
 [![VS Code Desktop and Web](https://img.shields.io/badge/VS%20Code-Desktop%20%2B%20Web-007ACC)](https://code.visualstudio.com/)
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth%202.1%20%28DCR%2FPKCE%29-orange)](https://www.pulado.com/.well-known/oauth-protected-resource)
 

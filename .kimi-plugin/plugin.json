@@ -1,6 +1,6 @@
 {
   "name": "pulado-arcade-studio",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Official remote MCP server for Pulado Arcade Studio. Design, customize, play-test, and publish HTML5 browser arcade games through 38 MCP tools. Browse games, apply templates, edit player/enemy/level/power-up specs and mods, wire sprites and music, play-test drafts, and publish live pulado.app links.",
   "author": {
     "name": "Peacekeeper Enterprises, LLC",
